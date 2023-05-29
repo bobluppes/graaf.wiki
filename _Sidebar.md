@@ -1,3 +1,7 @@
+Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
+
+---
+
 # Architecture
 - [Overview](https://github.com/bobluppes/graaf/wiki/overview)
 - [Project structure](https://github.com/bobluppes/graaf/wiki/project-structure)
