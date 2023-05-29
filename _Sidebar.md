@@ -1,4 +1,9 @@
 # Architecture
-- [Overview](https://github.com/bobluppes/graaf/wiki/1-overview)
+- [Overview](https://github.com/bobluppes/graaf/wiki/overview)
+- [Project structure](https://github.com/bobluppes/graaf/wiki/project-structure)
 
 # Contributing
+- [Getting a copy](https://github.com/bobluppes/graaf/wiki/getting-a-copy)
+- [Development setup](https://github.com/bobluppes/graaf/wiki/development-setup)
+- [Tips & tricks](https://github.com/bobluppes/graaf/wiki/tips-and-tricks)
+- [Opening a PR](https://github.com/bobluppes/graaf/wiki/opening-a-pr)

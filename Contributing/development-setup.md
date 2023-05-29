@@ -1,4 +1,4 @@
-# Dev Setup
+# Development Setup
 This page describes the minimal development setup to facilitate contributing to the project. This document assumes you are working on a Linux system, specific instructions might differ depending on your OS.
 
 ## Formatting
