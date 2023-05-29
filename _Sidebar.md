@@ -1,4 +1,4 @@
 # Architecture
-- [overview](Architecture/1-overview.md)
+- [Overview](https://github.com/bobluppes/graaf/wiki/1-overview)
 
 # Contributing
