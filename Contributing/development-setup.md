@@ -25,3 +25,26 @@ On vscode you can install the extension `xaver.clang-format`. With the following
 "editor.defaultFormatter": "xaver.clang-format"
 "editor.formatOnSave": true
 ```
+
+## Coverage
+[Codecov](https://app.codecov.io/github/bobluppes/graaf) is used to track the coverage of the unit tests. The target coverage is set to 90% but going for full coverage is highly encouraged. When opening a PR, `codecov-bot` will automatically comment the coverage report. Pushing to the feature branch will update the coverage comment.
+
+It is possible to generate a coverage report locally. This requires `lcov` to be installed and to have [this](https://github.com/bilke/cmake-modules/blob/master/CodeCoverage.cmake) CMake plugin present under `cmake-modules`.
+
+```bash
+apt-get install lcov -y
+
+# At project root
+git clone https://github.com/bilke/cmake-modules.git
+```
+
+Now we can pass the `ENABLE_COVERAGE=True` flag to CMake in order to generate the coverage target.
+
+```bash
+mkdir build && cd build
+
+cmake .. -D-DENABLE_COVERAGE=True
+
+# Generate the coverage report
+make ctest_coverage
+```
