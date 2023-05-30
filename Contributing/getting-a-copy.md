@@ -1,1 +1,2 @@
 # Getting a Copy of Graaf
+If you want to get a copy for development purposes, simply for it [here](https://github.com/bobluppes/graaf/fork). In case you are looking to install Graaf on your project, please take a look at the [README](https://github.com/bobluppes/graaf/blob/main/README.md).
