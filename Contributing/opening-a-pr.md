@@ -1,5 +1,5 @@
 # Opening a PR
-This pages describes the process of opening a pull-request. Note that you can open a `Draft PR` if you are still working on your code. Before marking it as `Ready for review`, please consider the following checklist:
+This pages describes the process of opening a pull-request from your fork into the main repo. Note that you can open a `Draft PR` if you are still working on your code. Before marking it as `Ready for review`, please consider the following checklist:
 
 - [ ] PR contains a clear description of the changes
 - [ ] Unit tests added (if implementing an `enhancement`)
