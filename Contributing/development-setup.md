@@ -53,6 +53,8 @@ make ctest_coverage
 We are using Docusaurus for the public documentation of the library. This documentation is recorded in markdown files, which are compiled to a static website using Docusaurus. It is possible to build this locally and serve it using a development server:
 
 ```bash
+cd docs
+
 # Build the documentation
 yarn
 
