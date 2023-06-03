@@ -9,5 +9,6 @@ Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
 # Contributing
 - [Getting a copy](https://github.com/bobluppes/graaf/wiki/getting-a-copy)
 - [Development setup](https://github.com/bobluppes/graaf/wiki/development-setup)
+- [C++ guidelines](https://github.com/bobluppes/graaf/wiki/guidelines)
 - [Tips & tricks](https://github.com/bobluppes/graaf/wiki/tips-and-tricks)
 - [Opening a PR](https://github.com/bobluppes/graaf/wiki/opening-a-pr)
