@@ -75,4 +75,7 @@ yarn
 
 # Start the development server
 yarn start
+
+# Generate a production build and perform basic verification
+yarn build
 ```
