@@ -1,6 +1,21 @@
 # Development Setup
 This page describes the minimal development setup to facilitate contributing to the project. This document assumes you are working on a Linux system, specific instructions might differ depending on your OS.
 
+To compile the project locally:
+
+```bash
+# 1) Clone the repository - clone your own fork if you want to contribute
+git clone git@github.com:bobluppes/graaf.git
+mkdir -p graaf/build && cd graaf/build
+
+# 2) Build the project
+cmake ..
+cmake --build .
+
+# Run the tests to ensure everything is working correctly
+ctest
+```
+
 ## Formatting
 All source files are formatted according to the predefined `clang-format` `Google` style. In the CI this is enforced by checking the source files with `clang-format` version 15 using the provided `.clang-format` file.
 
