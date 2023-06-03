@@ -6,6 +6,6 @@ Thank you for considering contributing to Graaf! This wiki contains everything y
 - **Pull requests**: If you have implemented a bug fix, added a new feature, or made any other improvements to Graaf, feel free to submit a pull request. Please ensure that your code follows our coding conventions and include tests and documentation when applicable.
 
 ## Code of Conduct
-Please note that we have a [Code of Conduct](CODE_OF_CONDUCT.md) in place to ensure a respectful and inclusive community environment. By participating in the Graaf project, you agree to abide by its terms. Instances of abusive, harassing, or otherwise unacceptable behavior should be reported to the project maintainers.
+Please note that we have a [Code of Conduct](https://github.com/bobluppes/graaf/wiki/code-of-conduct) in place to ensure a respectful and inclusive community environment. By participating in the Graaf project, you agree to abide by its terms. Instances of abusive, harassing, or otherwise unacceptable behavior should be reported to the project maintainers.
 
 Thank you for your interest in contributing to Graaf! Your contributions are greatly appreciated and help make the library better for everyone.

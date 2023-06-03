@@ -12,3 +12,4 @@ Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
 - [C++ guidelines](https://github.com/bobluppes/graaf/wiki/guidelines)
 - [Tips & tricks](https://github.com/bobluppes/graaf/wiki/tips-and-tricks)
 - [Opening a PR](https://github.com/bobluppes/graaf/wiki/opening-a-pr)
+- [Code of Conduct](https://github.com/bobluppes/graaf/wiki/code-of-conduct)
