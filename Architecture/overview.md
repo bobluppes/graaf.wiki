@@ -1,10 +1,10 @@
 # Architecture Overview
 From a very high level, the project is structured in two parts:
 
-- The graph classes and core data structures
-- Algorithms and additional functionality
+1) The graph classes and core data structures
+2) Algorithms and additional functionality
 
-## Graph classes and core data structures
+## 1) Graph classes and core data structures
 The main class of the library is the abstract graph class:
 
 ```c++
@@ -73,5 +73,5 @@ class weighted_edge {
 ```
 To create an unweighted graph, simply do not derive from `weighted_edge` in your edge class.
 
-## Algorithms and additional functionality
+## 2) Algorithms and additional functionality
 The idea here is to keep the graph classes as general-purpose as possible, and to not include use case specific logic (such as dot serialization) as member functions. Therefore, each algorithm/utility function is implemented as a free function.
