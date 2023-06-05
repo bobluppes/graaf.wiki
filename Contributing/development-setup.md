@@ -1,6 +1,13 @@
 # Development Setup
 This page describes the minimal development setup to facilitate contributing to the project. This document assumes you are working on a Linux system, specific instructions might differ depending on your OS.
 
+## Requirements
+Graaf uses C++ 20 features. Specifically `concepts` and `std::format`. Therefore, the project should be compiled with a compiler which supports this:
+
+- GCC libstdc++ 13
+- Clang libc++ 14
+- MSVC STL 19.29 (16.10)
+
 To compile the project locally:
 
 ```bash
