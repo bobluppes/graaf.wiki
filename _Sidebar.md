@@ -13,3 +13,7 @@ Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
 - [Tips & tricks](https://github.com/bobluppes/graaf/wiki/tips-and-tricks)
 - [Opening a PR](https://github.com/bobluppes/graaf/wiki/opening-a-pr)
 - [Code of Conduct](https://github.com/bobluppes/graaf/wiki/code-of-conduct)
+
+# Guides
+- [Adding an Algorithm](https://github.com/bobluppes/graaf/wiki/adding-an-algorithm)
+- [Creating Tests](https://github.com/bobluppes/graaf/wiki/creating-tests)
