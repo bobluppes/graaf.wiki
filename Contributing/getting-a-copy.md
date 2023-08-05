@@ -27,6 +27,7 @@ git remote add upstream git@github.com:bobluppes/graaf.git
 Now, we can merge changes from the upstream like so:
 
 ```bash
+git fetch upstream
 git merge upstream/main
 ```
 
