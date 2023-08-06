@@ -1,3 +1,5 @@
+> ⚠️ This section is outdated as per the recent refactor.
+
 # Architecture Overview
 From a very high level, the project is structured in two parts:
 
