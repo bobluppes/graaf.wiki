@@ -58,7 +58,7 @@ Now we can pass the `ENABLE_COVERAGE=True` flag to CMake in order to generate th
 ```bash
 mkdir build && cd build
 
-cmake .. -D-DENABLE_COVERAGE=True
+cmake .. -DENABLE_COVERAGE=True
 
 # Generate the coverage report
 make ctest_coverage
