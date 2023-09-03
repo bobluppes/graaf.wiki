@@ -17,3 +17,4 @@ Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
 # Guides
 - [Adding an Algorithm](https://github.com/bobluppes/graaf/wiki/adding-an-algorithm)
 - [Creating Tests](https://github.com/bobluppes/graaf/wiki/creating-tests)
+- [Adding Documentation](https://github.com/bobluppes/graaf/wiki/adding-documentation)
