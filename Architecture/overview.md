@@ -1,23 +1,28 @@
-> ⚠️ This section is outdated as per the recent refactor.
-
 # Architecture Overview
 From a very high level, the project is structured in two parts:
 
 1) The graph classes and core data structures
 2) Algorithms and additional functionality
 
+The core data structures are designed to store the graph data without being concerned with any business logic.
+All additional functionality is built on top of these core classes on a higher abstraction level.
+
 ## 1) Graph classes and core data structures
-The main class of the library is the abstract graph class:
+The main class of the library is the `graph` class. This class handles directedness of graphs (undirected vs. directed) 
+and weightedness of the edges. Each graph is an instance of the `graph` class:
 
 ```c++
-enum class edge_type { WEIGHTED, UNWEIGHTED };
-enum class graph_spec { DIRECTED, UNDIRECTED };
+enum class graph_type { DIRECTED, UNDIRECTED };
 
-template <typename VERTEX_T, typename EDGE_T, edge_type EDGE_TYPE_V, graph_spec GRAPH_SPEC_V>
+template <typename VERTEX_T, typename EDGE_T, graph_type GRAPH_TYPE_V>
 class graph {...};
 ```
 
-An instance of a `graph` can have user provided types for the vertices and edges. Internally, it stores the graph in an adjacency list, and has separate containers for the vertex and edge instances:
+The template parameter `GRAPH_TYPE_V` indicates whether the graph is directed or undirected. This cannot be dynamically
+changed after construction of the graph. A graph can have arbitrary user provided types for the vertices and edges,
+as indicated by the `VERTEX_T` and `EDGE_T` template parameters.
+
+Internally, the graph is stored as an adjacency list. Separate containers hold the values for vertices and edges.
 
 ```c++
 // N.B. These types are a bit more abstracted in the codebase behind using
@@ -26,54 +31,47 @@ An instance of a `graph` can have user provided types for the vertices and edges
 // Adjacency information is stored in a set for fast existence checks and fast removal
 std::unordered_map<vertex_id_t, std::unordered_set<vertex_id_t>> adjacency_list_{};
 
-// Storing these in a separate container has the advantage that
+// Storing vertex and edge values in a separate container has the advantage that
 // vertices and edges are only in memory once
 std::unordered_map<vertex_id_t, VERTEX_T> vertices_{};
-std::unordered_map<std::pair<vertex_id_t, vertex_id_t>, edge_t, edge_id_hash> edges_{};
+std::unordered_map<edge_id_t, EDGE_T> edges_{};
 ```
-
-The `graph` class is abstract as it contains pure virtual private methods related to the handling of edges (`do_has_edge`, `do_get_edge`, `do_add_edge`, and `do_remove_edge`).
-
-### Directed and undirected graphs
-There are two classes which publicly derive from `graph`:
-
-- `directed_graph`
-- `undirected_graph`
-
-```c++
-template <typename VERTEX_T, typename EDGE_T, edge_type EDGE_TYPE_V = edge_type::UNWEIGHTED>
-class directed_graph final
-    : public graph<VERTEX_T, EDGE_T, EDGE_TYPE_V, graph_spec::DIRECTED> 
-    {...};
-
-template <typename VERTEX_T, typename EDGE_T, edge_type EDGE_TYPE_V = edge_type::UNWEIGHTED>
-class undirected_graph final
-    : public graph<VERTEX_T, EDGE_T, EDGE_TYPE_V, graph_spec::UNDIRECTED> 
-    {...};
-```
-
-These are the classes which the user instantiates.
-
-They provide implementations for the pure virtual methods related to handling edges. The `unweighted_graph` first sorts the pair of vertex ids related to an edge before interacting with the internal `edges_` data structure. This ensures that an edge **a**->**b** is the same as an edge from **b**->**a**.
 
 ### Weighted graphs
-Certain algorithms (such as A*) operate on weighted graphs. A graph is automatically weighted if a primitive numeric type is passed as a template parameter to `EDGE_T`. Alternatively, user provided edge classes can publicly derive from `weighted_edge`. 
+Certain algorithms (such as A*) operate on weighted graphs. Since the edge type can be any user provided type, we need
+to be careful in defining what a weighted graph is. Therefore, we distinguish three:
 
-The `weighted_edge` class provides a default implementation for the `get_weight` method, but this can be overridden in the derived class:
+1) Any graph for which the edge type is derived from the pure virtual class `weighted_edge` is a weighted graph. More
+   details on the `weighted_edge` class below. The weight of an edge is given by the `get_weight` function of an edge.
+2) Any graph with a primitive numeric type for the edge type (`int`, `float`, `double` etc.) is a weighted graph. The
+   weight of an edge is simply given by the numeric value.
+3) In all other cases, the graph is unweighted. In contexts where a weighted graph is required, each edge defaults to a 
+   unit weight automatically.
+
+The weight of an edge can be queried using the following *overload set* of `get_weight` functions in the `graaf` 
+namespace.
+
+*Weighted Edge*
+The pure virtual `weighted_edge` class provides an interface for user provided edge classes which should carry a 
+weight.
 
 ```c++
 template <typename WEIGHT_T = int>
 class weighted_edge {
  public:
   using weight_t = WEIGHT_T;
-  /**
-   * By default an edge has a unit weight.
-   */
-  [[nodiscard]] virtual WEIGHT_T get_weight() const noexcept { return 1; };
-};
 
+  virtual ~weighted_edge() = default;
+
+  [[nodiscard]] virtual WEIGHT_T get_weight() const noexcept = 0;
+};
 ```
-To create an unweighted graph, simply do not derive from `weighted_edge` in your edge class.
 
 ## 2) Algorithms and additional functionality
-The idea here is to keep the graph classes as general-purpose as possible, and to not include use case specific logic (such as dot serialization) as member functions. Therefore, each algorithm/utility function is implemented as a free function.
+The idea here is to keep the graph classes as general-purpose as possible, and to not include use case specific logic 
+(such as dot serialization) as member functions. Therefore, each algorithm/utility function is implemented as a free 
+function.
+
+The design goal is to keep the algorithms as general purpose as possible, such that their functionality can be reused
+in future algorithms. For example, once we defined BFS/DFS traversal of graphs, search algorithms could be defined
+in terms of these traversal algorithms.
