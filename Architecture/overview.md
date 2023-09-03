@@ -37,6 +37,16 @@ std::unordered_map<vertex_id_t, VERTEX_T> vertices_{};
 std::unordered_map<edge_id_t, EDGE_T> edges_{};
 ```
 
+Two *using declarations* are provided to make it easier to instantiate a directed or undirected graph:
+
+```c++
+template <typename VERTEX_T, typename EDGE_T>
+using directed_graph = graph<VERTEX_T, EDGE_T, graph_type::DIRECTED>;
+
+template <typename VERTEX_T, typename EDGE_T>
+using undirected_graph = graph<VERTEX_T, EDGE_T, graph_type::UNDIRECTED>;
+```
+
 ### Weighted graphs
 Certain algorithms (such as A*) operate on weighted graphs. Since the edge type can be any user provided type, we need
 to be careful in defining what a weighted graph is. Therefore, we distinguish three:
