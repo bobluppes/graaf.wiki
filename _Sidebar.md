@@ -4,6 +4,7 @@ Welcome to the [Graaf wiki](https://github.com/bobluppes/graaf/wiki/home)!
 
 # Architecture
 - [Overview](https://github.com/bobluppes/graaf/wiki/overview)
+- [Design Goals](https://github.com/bobluppes/graaf/wiki/design-goals)
 - [Project structure](https://github.com/bobluppes/graaf/wiki/project-structure)
 
 # Contributing
