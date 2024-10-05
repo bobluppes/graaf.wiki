@@ -27,11 +27,11 @@ It is advised to format your changes locally before pushing.
 
 ```bash
 # At project root
-clang-format --style=file -i **/*.cpp **/*.h **/*.tpp
+clang-format -style=file -i **/*.cpp **/*.h **/*.tpp
 ```
 
-#### Integration with vscode
-On vscode you can install the extension `xaver.clang-format`. With the following settings, your IDE can then be configured to use `clang-format` on saving a file:
+#### Integration with VSCode
+On VSCode you can install the extension `xaver.clang-format`. With the following [settings](https://code.visualstudio.com/docs/getstarted/settings#_settings-json-file), your IDE can then be configured to use `clang-format` on saving a file:
 
 ```json
 "clang-format.executable": "clang-format"
